@@ -1,3 +1,14 @@
+<p align="center">
+  <a href="https://logrok.com/download"><img src=".github/assets/luna-banner.png" alt="LUnA, the logrok universal agent: one static binary, every endpoint, any SIEM" width="100%"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/logiqum/luna/releases/latest"><img src="https://img.shields.io/github/v/release/logiqum/luna?label=release&color=22c55e" alt="Latest release"></a>
+  <img src="https://img.shields.io/badge/platforms-Windows%20%7C%20Linux%20%7C%20macOS%20%7C%20BSD%20%7C%20Solaris%20%7C%20AIX-1d4ed8" alt="Platforms: Windows, Linux, macOS, BSD, Solaris, AIX">
+  <img src="https://img.shields.io/badge/FIPS%20140--3-default%20build-0f766e" alt="FIPS 140-3 mode in the default build">
+  <img src="https://img.shields.io/badge/output-RFC%205424%20syslog%20%C2%B7%20OTLP%20%C2%B7%20SIEM-6d28d9" alt="Outputs: RFC 5424 syslog, OTLP and native SIEM destinations">
+</p>
+
 # LUnA — the logrok universal agent
 
 The cross-platform, vendor-neutral endpoint **log-forwarding agent**: a single static, dependency-free binary
