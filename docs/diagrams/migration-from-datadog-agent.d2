@@ -1,0 +1,18 @@
+direction: down
+
+B: "Before" {
+  direction: right
+  b_src: "files / ports / journal / event log"
+  b_tool: "Datadog Agent"
+  b_src -> b_tool
+  b_dst: "Datadog intake"
+  b_tool -> b_dst
+}
+A: "After" {
+  direction: right
+  a_src: "files / ports / journal / event log"
+  a_agent: "agent"
+  a_src -> a_agent
+  a_dst: "logrok / any syslog receiver"
+  a_agent -> a_dst: "RFC 5424 syslog over TLS"
+}

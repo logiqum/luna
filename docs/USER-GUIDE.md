@@ -10,20 +10,7 @@ task-oriented walkthrough.
 
 ## What it does
 
-```mermaid
-flowchart LR
-  subgraph S1["your endpoints/devices"]
-    E["Windows Event Log<br/>log files · journald<br/>syslog from devices"]
-  end
-  subgraph S2["the agent"]
-    A["collect → filter/enrich →<br/>buffer (disk) → forward<br/>as RFC 5424 over TLS"]
-  end
-  subgraph S3["your aggregator"]
-    G["syslog-ng / SIEM /<br/>logrok / any<br/>syslog:TLS listener"]
-  end
-  E --> A
-  A -->|"RFC 5424"| G
-```
+![Your endpoints and devices, the agent, and your aggregator](diagrams/user-guide-1.svg)
 
 One static, dependency-free binary. If the network or aggregator is down, events are written to a local disk
 spool and replayed when it recovers — so an outage (or an air-gapped window) doesn't lose data.
@@ -1336,21 +1323,7 @@ outputs:
 
 The chain at a glance — where the application-level ack lives, and what covers each hop:
 
-```mermaid
-flowchart LR
-  subgraph S1["edge agent"]
-    E["inputs → pipeline →<br/>spool → relay out"]
-  end
-  subgraph S2["gateway agent"]
-    W["relay_in → pipeline →<br/>spool → syslog out"]
-  end
-  subgraph S3["aggregator"]
-    G["syslog listener<br/>(logrok, SIEM, any)"]
-  end
-  E ==>|"relay"| W
-  W -->|"ACK"| E
-  W -->|"RFC 5424<br/>TCP/TLS"| G
-```
+![An edge agent relaying through a gateway agent to the aggregator](diagrams/user-guide-2.svg)
 
 - Segment 1 (edge to gateway): app-acked. The ACK arrives only after the gateway DURABLY committed the batch (never on receipt).
 - Segment 2 (gateway to aggregator): standard syslog backed by the gateway's disk spool + connection-liveness probes on every (re)dial.

@@ -1,0 +1,13 @@
+direction: right
+
+S1: "your endpoints/devices" {
+  E: "Windows Event Log\nlog files · journald\nsyslog from devices"
+}
+S2: "the agent" {
+  A: "collect → filter/enrich →\nbuffer (disk) → forward\nas RFC 5424 over TLS"
+}
+S3: "your aggregator" {
+  G: "syslog-ng / SIEM /\nlogrok / any\nsyslog:TLS listener"
+}
+S1.E -> S2.A
+S2.A -> S3.G: "RFC 5424"

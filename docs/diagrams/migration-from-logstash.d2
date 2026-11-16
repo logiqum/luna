@@ -1,0 +1,38 @@
+direction: down
+
+F: "Forwarder role: before" {
+  direction: right
+  fb_src: "files / syslog"
+  fb_tool: "Logstash"
+  fb_src -> fb_tool
+  fb_dst: "elasticsearch | kafka | syslog | s3"
+  fb_tool -> fb_dst
+}
+FA: "Forwarder role: after" {
+  direction: right
+  fa_src: "files / syslog"
+  fa_agent: "agent"
+  fa_src -> fa_agent
+  fa_dst: "the same destinations, selected by a condition per output"
+  fa_agent -> fa_dst
+}
+C: "Central role: before" {
+  direction: right
+  cb_src: "Beats"
+  cb_tool: "Logstash"
+  cb_src -> cb_tool: "grok, date, ..."
+  cb_dst: "Elasticsearch"
+  cb_tool -> cb_dst
+}
+CA: "Central role: after" {
+  direction: right
+  ca_src: "Beats"
+  ca_agent: "agent beats_in (spool, TLS, reduction)"
+  ca_src -> ca_agent
+  ca_ls: "Logstash beats input"
+  ca_agent -> ca_ls
+  ca_dst: "Elasticsearch"
+  ca_ls -> ca_dst
+  ca_direct: "elasticsearch / kafka / syslog directly"
+  ca_agent -> ca_direct: "or, when no parsing is needed"
+}

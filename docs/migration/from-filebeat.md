@@ -24,21 +24,7 @@ Check these first; they decide whether the conversion is a drop-in or a project.
 
 ## How it fits together
 
-```mermaid
-flowchart TB
-  subgraph B["Before"]
-    direction LR
-    b_src["files / journal / sockets"] --> b_tool["Filebeat"]
-    b_tool --> b_dst["Logstash | Elasticsearch | Kafka"]
-  end
-  subgraph A["After"]
-    direction LR
-    a_src["files / journal / sockets"] --> a_agent["agent"]
-    a_agent -->|"Beats protocol, bulk API, Kafka"| a_dst["the same destination"]
-    a_agent -->|"RFC 5424 syslog over TLS"| a_alt["logrok / any syslog receiver"]
-  end
-  B ~~~ A
-```
+![Before and after: filebeat to the agent](../diagrams/migration-from-filebeat.svg)
 
 ## Step 1 — convert
 

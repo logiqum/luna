@@ -25,22 +25,7 @@ file. This guide converts what the Sidecar has already written on a host into th
 
 ## How it fits together
 
-```mermaid
-flowchart TB
-  subgraph B["Before"]
-    direction LR
-    b_src["files / Event Log"] --> b_tool["Filebeat | Winlogbeat | NXLog"]
-    b_tool --> b_dst["Graylog (Beats / GELF / syslog input)"]
-    b_sc["configured and restarted by the Sidecar, from the Graylog server"] --> b_tool
-  end
-  subgraph A["After"]
-    direction LR
-    a_src["files / Event Log"] --> a_agent["agent"]
-    a_agent --> a_dst["the same Beats destination, or a syslog receiver"]
-    a_cfg["configured by one file (or by the agent's central management)"] --> a_agent
-  end
-  B ~~~ A
-```
+![Before and after: graylog sidecar to the agent](../diagrams/migration-from-graylog-sidecar.svg)
 
 What replaces the Sidecar is **the agent's own configuration**: a file on the host, or the agent's central
 management when you use it (register, configuration pull, heartbeat). There is no equivalent of assigning

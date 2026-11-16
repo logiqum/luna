@@ -1,0 +1,20 @@
+direction: down
+
+B: "Before" {
+  direction: right
+  b_src: "files / journal / sockets"
+  b_tool: "Fluentd"
+  b_src -> b_tool
+  b_dst: "forward | elasticsearch | kafka2 | loki | splunk_hec | s3 | ..."
+  b_tool -> b_dst: "first <match>"
+}
+A: "After" {
+  direction: right
+  a_src: "files / journal / sockets"
+  a_agent: "agent"
+  a_src -> a_agent
+  a_dst: "the same destinations, selected by a condition per output"
+  a_agent -> a_dst
+  a_alt: "logrok / any syslog receiver"
+  a_agent -> a_alt: "RFC 5424 syslog over TLS"
+}

@@ -1,0 +1,22 @@
+direction: down
+
+B: "Before" {
+  direction: right
+  b_src: "files / Event Log"
+  b_tool: "Filebeat | Winlogbeat | NXLog"
+  b_src -> b_tool
+  b_dst: "Graylog (Beats / GELF / syslog input)"
+  b_tool -> b_dst
+  b_sc: "configured and restarted by the Sidecar, from the Graylog server"
+  b_sc -> b_tool
+}
+A: "After" {
+  direction: right
+  a_src: "files / Event Log"
+  a_agent: "agent"
+  a_src -> a_agent
+  a_dst: "the same Beats destination, or a syslog receiver"
+  a_agent -> a_dst
+  a_cfg: "configured by one file (or by the agent's central management)"
+  a_cfg -> a_agent
+}

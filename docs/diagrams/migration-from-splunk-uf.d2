@@ -1,0 +1,20 @@
+direction: down
+
+B: "Before" {
+  direction: right
+  b_src: "files / Event Log"
+  b_tool: "Universal Forwarder"
+  b_src -> b_tool
+  b_dst: "indexers"
+  b_tool -> b_dst: "Splunk forwarding, :9997"
+}
+A: "After" {
+  direction: right
+  a_src: "files / Event Log"
+  a_agent: "agent"
+  a_src -> a_agent
+  a_dst: "the same indexers"
+  a_agent -> a_dst: "HTTP Event Collector, :8088"
+  a_alt: "logrok / any syslog receiver"
+  a_agent -> a_alt: "RFC 5424 syslog over TLS"
+}

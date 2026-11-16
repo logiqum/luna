@@ -1,0 +1,20 @@
+direction: down
+
+B: "Before" {
+  direction: right
+  b_src: "files / journal / syslog / event log"
+  b_tool: "Promtail"
+  b_src -> b_tool
+  b_dst: "Loki"
+  b_tool -> b_dst: "labels from targets + pipeline + external_labels"
+}
+A: "After" {
+  direction: right
+  a_src: "files / journal / syslog / event log"
+  a_agent: "agent"
+  a_src -> a_agent
+  a_dst: "the same Loki"
+  a_agent -> a_dst: "the same labels"
+  a_alt: "logrok / any syslog receiver"
+  a_agent -> a_alt: "RFC 5424 syslog over TLS"
+}

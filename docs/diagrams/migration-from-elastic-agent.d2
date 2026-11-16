@@ -1,0 +1,20 @@
+direction: down
+
+B: "Before" {
+  direction: right
+  b_src: "files / journal / sockets / event logs"
+  b_tool: "Elastic Agent"
+  b_src -> b_tool
+  b_dst: "Elasticsearch | Logstash | Kafka"
+  b_tool -> b_dst
+}
+A: "After" {
+  direction: right
+  a_src: "files / journal / sockets / event logs"
+  a_agent: "agent"
+  a_src -> a_agent
+  a_dst: "the same destinations"
+  a_agent -> a_dst: "bulk API, Beats protocol, Kafka"
+  a_alt: "logrok / any syslog receiver"
+  a_agent -> a_alt: "RFC 5424 syslog over TLS"
+}

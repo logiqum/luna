@@ -34,22 +34,7 @@ this converter then reads.
 
 ## How it fits together
 
-```mermaid
-flowchart TB
-  subgraph B["Before"]
-    direction LR
-    b_src["event log / syslog daemon / files"] --> b_tool["Azure Monitor Agent"]
-    b_tool -->|"DCR, KQL"| b_dst["Log Analytics tables"]
-  end
-  subgraph A["After"]
-    direction LR
-    a_src["event log / syslog daemon / files"] --> a_agent["agent"]
-    a_agent -->|"Logs Ingestion API"| a_dcr["new Direct DCR, KQL"]
-    a_dcr --> a_dst["the same tables"]
-    a_agent -->|"RFC 5424 syslog over TLS"| a_alt["logrok / any syslog receiver"]
-  end
-  B ~~~ A
-```
+![Before and after: azure monitor agent to the agent](../diagrams/migration-from-azure-monitor-agent.svg)
 
 ## Step 1 — export the rule
 

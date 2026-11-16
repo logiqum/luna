@@ -23,21 +23,7 @@ Check these first; they decide whether the conversion is a drop-in or a project.
 
 ## How it fits together
 
-```mermaid
-flowchart TB
-  subgraph B["Before"]
-    direction LR
-    b_src["files / journal / sockets / event logs"] --> b_tool["Elastic Agent"]
-    b_tool --> b_dst["Elasticsearch | Logstash | Kafka"]
-  end
-  subgraph A["After"]
-    direction LR
-    a_src["files / journal / sockets / event logs"] --> a_agent["agent"]
-    a_agent -->|"bulk API, Beats protocol, Kafka"| a_dst["the same destinations"]
-    a_agent -->|"RFC 5424 syslog over TLS"| a_alt["logrok / any syslog receiver"]
-  end
-  B ~~~ A
-```
+![Before and after: elastic agent to the agent](../diagrams/migration-from-elastic-agent.svg)
 
 Elastic Agent names its destinations (`outputs:`) and points each input at one with `use_output`. The converter
 keeps that: every input goes to the output it names.

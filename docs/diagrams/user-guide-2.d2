@@ -1,0 +1,14 @@
+direction: right
+
+S1: "edge agent" {
+  E: "inputs → pipeline →\nspool → relay out"
+}
+S2: "gateway agent" {
+  W: "relay_in → pipeline →\nspool → syslog out"
+}
+S3: "aggregator" {
+  G: "syslog listener\n(logrok, SIEM, any)"
+}
+S1.E -> S2.W: "relay" {style.stroke-width: 4}
+S2.W -> S1.E: "ACK"
+S2.W -> S3.G: "RFC 5424\nTCP/TLS"
