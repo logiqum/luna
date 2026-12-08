@@ -1,6 +1,6 @@
 # End User License Agreement — Logiqum Software
 
-**v1.0 · 2026-10-16 · Effective 2026-10-16 · Governing entity: Logiqum Kft. (Logiqum Korlátolt Felelősségű Társaság), 2094 Nagykovácsi, Berkenye utca 8., Hungary · Company reg. no. 13-09-246330 · Tax no. 33020983-2-13**
+**v1.1 · 2026-11-24 · Effective 2026-11-24 · Governing entity: Logiqum Kft. (Logiqum Korlátolt Felelősségű Társaság), 2094 Nagykovácsi, Berkenye utca 8., Hungary · Company reg. no. 13-09-246330 · Tax no. 33020983-2-13**
 
 This End User License Agreement ("**Agreement**") is a binding contract between **Logiqum Kft.**
 ("**Logiqum**", "we", "us") and the individual or entity that installs, downloads, accesses, or uses
@@ -29,11 +29,18 @@ for business use; the Software is not intended for consumers.
   logic, rules, and tables are Software and Logiqum Content, and are not Customer Data even though
   Converted Configuration is produced by them.
 - **Documentation** — the then-current published usage documentation for the Software.
-- **Order** — an order form, quote, or online purchase referencing this Agreement that specifies the
-  purchased tier, term, quantities (e.g. agents / Log Source Hosts), and Fees.
+- **Order** — an order form, quote, or online purchase referencing this Agreement, placed with Logiqum or
+  with a Partner, that specifies the purchased tier, term, quantities (e.g. agents / Log Source Hosts),
+  and Fees.
+- **Partner** — a distributor, reseller, system integrator, or managed-service provider authorized by
+  Logiqum to offer the Software (see §2(g)).
 - **Entitlement** — the cryptographically-signed license record that authorizes a tier and/or
   capabilities, verified by the Software **offline** (see §4).
 - **Free Tier ("Core")** — the no-charge capability level defined in the Documentation.
+- **Community** — logrok's no-charge capability level defined in the Documentation, used without an
+  Entitlement.
+- **Log Source Host** — a distinct host that sent events to logrok in the preceding thirty (30) days,
+  whether directly, through an Agent, or through a collector. logrok's own components do not count.
 - **Paid Tier ("Apex")** — the paid capability level, unlocked by a valid Entitlement per an Order.
 - **Evaluation** — a time-limited, no-charge grant of Paid-Tier capabilities for assessment.
 - **Customer Data** — log data, events, and other content that Customer or its systems feed into or
@@ -68,6 +75,12 @@ non-transferable, non-sublicensable** license to install and use the Software, a
   with a validly-licensed logrok deployment ("**bundled with logrok**"); or (iii) your commercial,
   standalone use does not exceed **ten (10)** Agents. This is a perpetual grant for so long as you
   comply with this Agreement.
+- **(a-1) logrok Community** — you may use logrok's Community capabilities at no charge for
+  **non-commercial** use, for up to **ten (10)** Log Source Hosts, without guaranteed support. Commercial
+  use of logrok requires an Order. Events from further Log Source Hosts are
+  still collected and stored, but logrok does not make them available in search, dashboards, alerts or
+  detections until an Order covers them. This grant covers logrok only; the Agent is governed by
+  §2(a), §2(b) and §2(d). This is a perpetual grant for so long as you comply with this Agreement.
 - **(b) Paid Tier ("Apex")** — you may use the Paid-Tier capabilities during the term of, and to the
   quantities stated in, an Order for which Fees are paid, unlocked by your Entitlement.
 - **(c) Evaluation** — if we provide an Evaluation, you may use the stated capabilities for the
@@ -76,7 +89,8 @@ non-transferable, non-sublicensable** license to install and use the Software, a
   liability cap for Evaluation is **US$500**).
 - **(d) Bundled with logrok** — where the Agent is bundled with a logrok subscription, the Agent
   capabilities licensed by that subscription carry **no separate Agent fee**; the applicable logrok
-  Order governs quantities (e.g. Log Source Hosts).
+  Order governs quantities (e.g. Log Source Hosts). An Agent used with logrok Community (§2(a-1)) has
+  the Free-Tier ("Core") capabilities only.
 
 Use exceeding your Entitlement or the conditions above requires a corresponding Order.
 
@@ -85,11 +99,18 @@ purposes** only — processing Customer's own data, and data Customer is lawfull
 Customer's own operations — unless an Order expressly authorizes use on behalf of third parties (for
 example, a managed-security-service Order). A license granted for one purpose (for example, a Free-Tier,
 Evaluation, development, or non-production instance) may not be used for another (for example,
-production, marketing, demonstration to third parties, or competitive work).
+production, marketing, demonstration to third parties, or competitive work), except under a
+demonstration license that Logiqum issues to a Partner.
 
 **(f) Authorized Users and Affiliates.** Customer may let Authorized Users, including contractors
 operating the Software for Customer, use the Software on Customer's behalf. Customer is responsible for
 their compliance and is liable for their acts and omissions as for its own.
+
+**(g) Purchases through Partners.** Customer may obtain the Software, Entitlements, and support through a
+Partner. The Order may be placed with, and Fees paid to, the Partner; this Agreement still governs
+Customer's use of the Software. A Partner's own terms bind only the Partner and Customer and do not change
+this Agreement. A Partner's rights to resell, demonstrate, or operate the Software for others come from
+its separate agreement with Logiqum, and §6.1(b) does not limit them.
 
 ## 3. Capability enforcement by license key
 
@@ -152,12 +173,13 @@ not, and will not permit or help anyone else to:
 - **(e) Notices.** Remove, alter, or obscure any copyright, trademark, license, or other proprietary
   notice in or on the Software or Documentation.
 - **(f) Compete.** Access or use the Software, Documentation, or Logiqum Content to build, train,
-  improve, or operate a competing product or service, to perform competitive analysis, or to copy its
-  ideas, features, functions, interfaces, or user-interface design.
+  improve, or operate a competing product or service, or to copy its ideas, features, functions,
+  interfaces, or user-interface design.
 - **(g) Publish benchmarks.** Disclose to any third party the results of any benchmark, performance,
   capacity, or comparative test of the Software without Logiqum's prior written consent. You may run such
   tests for your own internal evaluation and share the results within your organization and with your
-  professional advisers under confidentiality.
+  professional advisers under confidentiality. Customer may compare the Software with other products for
+  its own evaluation and procurement decisions.
 - **(h) Extract content or train models.** Extract, scrape, or bulk-export Logiqum Content, the
   Documentation, or the Software's code or interfaces in order to reproduce them outside the Software,
   or use any of them (or output generated by the Software that reproduces them) as training,
