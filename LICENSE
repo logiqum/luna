@@ -31,18 +31,23 @@ for business use; the Software is not intended for consumers.
 - **Documentation** — the then-current published usage documentation for the Software.
 - **Order** — an order form, quote, or online purchase referencing this Agreement, placed with Logiqum or
   with a Partner, that specifies the purchased tier, term, quantities (e.g. agents / Log Source Hosts),
-  and Fees.
+  and Fees. For logrok, an Order may include, for example, an appliance license, Log Source Host
+  licenses for a term, feature packs, and a high-availability add-on; each Entitlement is bound to the
+  installation it is issued for.
 - **Partner** — a distributor, reseller, system integrator, or managed-service provider authorized by
   Logiqum to offer the Software (see §2(g)).
 - **Entitlement** — the cryptographically-signed license record that authorizes a tier and/or
   capabilities, verified by the Software **offline** (see §4).
-- **Free Tier ("Core")** — the no-charge capability level defined in the Documentation.
+- **Free Tier** — the no-charge capability levels defined in the Documentation: the Agent's
+  "**Core**" level and logrok's Community.
 - **Community** — logrok's no-charge capability level defined in the Documentation, used without an
   Entitlement.
 - **Log Source Host** — a distinct host that sent events to logrok in the preceding thirty (30) days,
   whether directly, through an Agent, or through a collector. logrok's own components do not count.
-- **Paid Tier ("Apex")** — the paid capability level, unlocked by a valid Entitlement per an Order.
-- **Evaluation** — a time-limited, no-charge grant of Paid-Tier capabilities for assessment.
+- **Paid Tier** — the paid capability levels, unlocked by a valid Entitlement per an Order: logrok's
+  licensed capabilities, including the feature packs the Order names, and the Agent's "**Apex**" level.
+- **Evaluation** — a time-limited, no-charge grant of Paid-Tier capabilities for assessment, including
+  the trial an administrator starts from within logrok without a license file.
 - **Customer Data** — log data, events, and other content that Customer or its systems feed into or
   store with the Software, and results the Software derives from it for Customer.
 - **Affiliate** — an entity that controls, is controlled by, or is under common control with a party,
@@ -70,7 +75,7 @@ for business use; the Software is not intended for consumers.
 Subject to this Agreement, Logiqum grants Customer a **revocable, limited, non-exclusive,
 non-transferable, non-sublicensable** license to install and use the Software, as follows:
 
-- **(a) Free Tier ("Core")** — you may use the Free-Tier capabilities of the Software at no charge if
+- **(a) Agent Core** — you may use the Agent's Core capabilities at no charge if
   **any** of the following applies: (i) your use is **non-commercial**; (ii) the Agent is used together
   with a validly-licensed logrok deployment ("**bundled with logrok**"); or (iii) your commercial,
   standalone use does not exceed **ten (10)** Agents. This is a perpetual grant for so long as you
@@ -81,16 +86,16 @@ non-transferable, non-sublicensable** license to install and use the Software, a
   still collected and stored, but logrok does not make them available in search, dashboards, alerts or
   detections until an Order covers them. This grant covers logrok only; the Agent is governed by
   §2(a), §2(b) and §2(d). This is a perpetual grant for so long as you comply with this Agreement.
-- **(b) Paid Tier ("Apex")** — you may use the Paid-Tier capabilities during the term of, and to the
+- **(b) Paid Tier** — you may use the Paid-Tier capabilities during the term of, and to the
   quantities stated in, an Order for which Fees are paid, unlocked by your Entitlement.
-- **(c) Evaluation** — if we provide an Evaluation, you may use the stated capabilities for the
+- **(c) Evaluation** — if we provide an Evaluation, or an administrator starts logrok's built-in trial, you may use the stated capabilities for the
   evaluation period, solely for **internal evaluation** in a non-production capacity. Evaluations are
   provided **AS IS** with no warranty, support, indemnity, or SLA (§8, §9, §10 notwithstanding, the
   liability cap for Evaluation is **US$500**).
 - **(d) Bundled with logrok** — where the Agent is bundled with a logrok subscription, the Agent
   capabilities licensed by that subscription carry **no separate Agent fee**; the applicable logrok
   Order governs quantities (e.g. Log Source Hosts). An Agent used with logrok Community (§2(a-1)) has
-  the Free-Tier ("Core") capabilities only.
+  the Core capabilities only.
 
 Use exceeding your Entitlement or the conditions above requires a corresponding Order.
 
